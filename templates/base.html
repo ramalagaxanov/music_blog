@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Music Blog{% endblock %} | Indigo Beats</title>
+  <!-- Shared, project-level styles -->
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  <!-- Page-specific styles are added by child templates -->
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'blogApp:home' %}">&#127925; Indigo Beats</a>
+      <nav class="site-nav">
+        <a href="{% url 'blogApp:home' %}"
+           {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{% url 'blogApp:artists' %}"
+           {% if request.resolver_match.url_name == 'artists' %}class="active"{% endif %}>Artists</a>
+        <a href="{% url 'blogApp:playlist' %}"
+           {% if request.resolver_match.url_name == 'playlist' %}class="active"{% endif %}>Playlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Indigo Beats &mdash; a tiny database-free music blog built with Django.</p>
+      <p>Status check: <a href="{% url 'blogApp:live' %}">/live/</a></p>
+    </div>
+  </footer>
+</body>
+</html>

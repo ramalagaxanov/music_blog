@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Playlist{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'blogApp/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+  <h1 class="page-title">This Week's Playlist</h1>
+  <p class="page-subtitle">Five fictional tracks, best enjoyed in order.</p>
+
+  <ol class="playlist">
+    {% for track in tracks %}
+    <li>
+      <span class="track-title">{{ track.title }}</span>
+      <span class="track-artist">{{ track.artist }}</span>
+      <span class="track-duration">{{ track.duration }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+{% endblock %}

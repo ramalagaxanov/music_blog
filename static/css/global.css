@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Global styles — shared by every page (project-level static/css/).
+   Page-specific rules live in blogApp/static/blogApp/css/style.css.
+   ========================================================================== */
+
+:root {
+  --indigo: #4f46e5;
+  --indigo-dark: #3730a3;
+  --pink: #ec4899;
+  --pink-soft: #fdeef6;
+  --indigo-soft: #eef0fb;
+  --ink: #26243a;
+  --paper: #f7f6fc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container { width: min(960px, 92%); margin: 0 auto; }
+main.container { flex: 1; padding: 2rem 0 3rem; }
+
+h1, h2, h3 { line-height: 1.25; }
+
+/* Header + navigation */
+.site-header {
+  background: linear-gradient(90deg, var(--indigo) 0%, var(--pink) 100%);
+  color: #fff;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 1rem 0;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+.site-nav { display: flex; gap: .4rem; flex-wrap: wrap; }
+.site-nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: .45rem .9rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.site-nav a:hover { background: rgba(255, 255, 255, .18); }
+.site-nav a.active { background: #fff; color: var(--indigo-dark); }
+
+/* Common page headings */
+.page-title { font-size: 2rem; margin: 0 0 .5rem; color: var(--indigo-dark); }
+.page-subtitle { margin: 0 0 1.75rem; color: #6b6885; }
+
+/* Footer */
+.site-footer {
+  background: var(--indigo-dark);
+  color: #dcd9f5;
+  padding: 1.1rem 0;
+  font-size: .9rem;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.site-footer p { margin: 0; }
+.site-footer a { color: #ffd3ea; }

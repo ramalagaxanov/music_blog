@@ -1,0 +1,115 @@
+/* ==========================================================================
+   blogApp page-specific styles (app-level static).
+   Shared rules (layout, header, nav, footer, colors) live in the
+   project-level static/css/global.css, loaded first by base.html.
+   ========================================================================== */
+
+/* --- Home page ------------------------------------------------------------ */
+
+.hero {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.2rem 2rem;
+  border-top: 6px solid var(--pink);
+  box-shadow: 0 10px 30px rgba(79, 70, 229, .08);
+}
+.hero h1 { margin-top: 0; font-size: 2.3rem; color: var(--indigo-dark); }
+.hero .accent { color: var(--pink); }
+.tagline { font-size: 1.1rem; color: #55526e; }
+
+.hero-actions { margin-top: 1.4rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  padding: .6rem 1.3rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.btn-primary { background: var(--indigo); color: #fff; }
+.btn-primary:hover { background: var(--indigo-dark); }
+.btn-outline { border: 2px solid var(--pink); color: var(--pink); }
+.btn-outline:hover { background: var(--pink); color: #fff; }
+
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.8rem;
+}
+.feature {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.2rem;
+  border-left: 4px solid var(--indigo);
+}
+.feature h3 { margin: 0 0 .4rem; color: var(--indigo-dark); }
+.feature p { margin: 0; color: #55526e; font-size: .95rem; }
+
+/* --- Artists page: cards --------------------------------------------------- */
+
+.artist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.artist-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 22px rgba(38, 36, 58, .08);
+  border-top: 5px solid var(--indigo);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.artist-card:nth-child(even) { border-top-color: var(--pink); }
+.artist-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(38, 36, 58, .14);
+}
+.artist-card h2 { margin: 0 0 .5rem; font-size: 1.3rem; color: var(--indigo-dark); }
+.genre-badge {
+  display: inline-block;
+  background: var(--pink-soft);
+  color: var(--pink);
+  border: 1px solid var(--pink);
+  padding: .15rem .7rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  margin-bottom: .8rem;
+}
+.artist-card p { margin: 0; color: #55526e; font-size: .95rem; }
+
+/* --- Playlist page: ordered list, alternating row backgrounds -------------- */
+
+.playlist {
+  list-style: none;
+  counter-reset: track;
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(38, 36, 58, .08);
+}
+.playlist li {
+  counter-increment: track;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 1.3rem;
+}
+.playlist li::before {
+  content: counter(track, decimal-leading-zero);
+  font-weight: 800;
+  color: var(--pink);
+  font-size: 1.05rem;
+}
+.playlist li:nth-child(odd) { background: var(--indigo-soft); }   /* light indigo */
+.playlist li:nth-child(even) { background: var(--pink-soft); }   /* light pink   */
+.track-title { font-weight: 700; color: var(--indigo-dark); }
+.track-artist { color: #6b6885; font-size: .92rem; }
+.track-duration {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--indigo);
+  font-weight: 600;
+}

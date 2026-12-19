@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'blogApp/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Welcome to <span class="accent">Indigo Beats</span></h1>
+    <p class="tagline">
+      Your weekly dose of imaginary music &mdash; artist spotlights, playlist
+      picks and stories from a scene that only exists on this blog.
+    </p>
+    <p>
+      Indigo Beats started as a tiny Django class project and grew into a
+      love letter to made-up bands. Every artist here is fictional, every
+      track is unrecorded, and yet the opinions are extremely real. No
+      database, no accounts &mdash; just three pages and a lot of indigo and pink.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'blogApp:artists' %}">Meet the Artists</a>
+      <a class="btn btn-outline" href="{% url 'blogApp:playlist' %}">Browse the Playlist</a>
+    </div>
+  </section>
+
+  <section class="home-features">
+    <div class="feature">
+      <h3>Artist Spotlights</h3>
+      <p>Three acts we can't stop talking about, from synth-pop dreamers to basement rockers.</p>
+    </div>
+    <div class="feature">
+      <h3>Weekly Playlist</h3>
+      <p>Five hand-picked (and entirely fictional) tracks to soundtrack your study session.</p>
+    </div>
+    <div class="feature">
+      <h3>Built with Django</h3>
+      <p>Templates, static files and a little bit of CSS magic &mdash; no database required.</p>
+    </div>
+  </section>
+{% endblock %}
